@@ -10,6 +10,9 @@ test('resuelve inicio, detalle, acerca de y rutas inválidas', async () => {
   assert.equal(ruta('#/about').vista, 'acerca');
   assert.equal(ruta('#/5eb87d42ffd86e000604b384').vista, 'detalle');
   assert.equal(ruta('#/no-existe').vista, 'invalida');
+  assert.equal(ruta('#/b8741d6a-bf47-44eb-b740-f091b5fd3c62?pagina=2').pagina, 2);
+  assert.equal(ruta('#/?pagina=-1').vista, 'invalida');
+  assert.equal(ruta('#/?pagina=1.2').vista, 'invalida');
 });
 test('muestra datos faltantes y fallas sin romper la vista', async () => {
   const { detalle } = await modulo;
@@ -25,4 +28,13 @@ test('escapa texto externo y evita URLs de imagen inseguras', async () => {
   const html = detalle({ name: '<script>alert(1)</script>', links: { patch: { small: 'javascript:alert(1)' } } });
   assert.ok(!html.includes('<script>'));
   assert.ok(!html.includes('javascript:'));
+});
+
+test('conserva la página al abrir y volver del detalle; no confunde estado desconocido con éxito', async () => {
+  const { inicio, detalle, paginacion } = await modulo;
+  assert.match(inicio([{ id: 'abc', name: 'Prueba' }], 2), /abc\?pagina=2/);
+  assert.match(detalle({ name: 'Prueba', source: 'll2', success: false, status: 'Launch Failure' }, 2), /#\/\?pagina=2/);
+  assert.match(detalle({ name: 'Prueba', source: 'll2', success: false, status: 'Launch Failure' }), /Estado: Launch Failure/);
+  assert.ok(!paginacion(1, 2, 48).includes('pagina=0'));
+  assert.ok(!paginacion(2, 2, 48).includes('pagina=3'));
 });

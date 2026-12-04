@@ -26,6 +26,11 @@ a:focus-visible, button:focus-visible { outline:3px solid #b05b13; outline-offse
 button { padding:12px 24px; border:0; border-radius:5px; background:#15302c; color:#fff; font:inherit; cursor:pointer; }
 #aviso { background:#fff0cf; padding:16px; line-height:1.5; }
 footer { font-size:12px; padding:24px 0; line-height:1.7; }
+.fuente, .credito { font-size:12px; line-height:1.7; }
+.credito { padding:0 16px; }
+.paginacion { display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; font-size:14px; }
+.paginacion a { padding:12px 0; }
+.paginacion span { color:#68777c; }
 .skip { position:absolute; left:-9999px; }
 .skip:focus { position:static; padding:12px; }
 @media(max-width:700px) { .Launches { grid-template-columns:repeat(2,minmax(0,1fr)); } .Launches-inner { grid-template-columns:1fr; } }
