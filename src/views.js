@@ -17,13 +17,13 @@ function imagen(lanzamiento) {
     : '<div class="sin-imagen">Imagen no disponible</div>';
 }
 export function inicio(lanzamientos) {
-  return `<div class="intro"><p class="eyebrow">EXPLORACIÓN ESPACIAL</p><h1>Misiones de SpaceX</h1><p>Elegí una misión para conocer los detalles de su lanzamiento.</p></div>
-    ${lanzamientos.length ? `<div class="grilla">${lanzamientos.map(item => `<article class="card"><a href="#/${escapar(item.id)}">${imagen(item)}<h2>${escapar(item.name)}</h2><p>Ver lanzamiento →</p></a></article>`).join('')}</div>` : '<p>No hay lanzamientos disponibles.</p>'}`;
+  return `<h2 class="titulo-pagina">Lanzamientos</h2>
+    ${lanzamientos.length ? `<div class="Launches">${lanzamientos.map(item => `<article class="Launches-item"><a href="#/${escapar(item.id)}">${imagen(item)}<h2>${escapar(item.name)}</h2></a></article>`).join('')}</div>` : '<p>No hay lanzamientos disponibles.</p>'}`;
 }
 export function detalle(item) {
   const fallas = Array.isArray(item.failures) ? item.failures : [];
   const fecha = new Date(item.date_utc);
-  return `<a class="volver" href="#/">← Volver a las misiones</a><h1>${escapar(item.name)}</h1><div class="detalle"><div class="card">${imagen(item)}</div><article>
+  return `<a class="volver" href="#/">← Volver a las misiones</a><div class="Launches-inner"><article class="Launches-card">${imagen(item)}<h2>${escapar(item.name)}</h2></article><article class="Launches-card informacion">
     <h2>Información del vuelo</h2><dl><dt>Número de vuelo</dt><dd>${escapar(item.flight_number ?? 'Sin información')}</dd>
     <dt>Fecha y hora de despegue</dt><dd>${Number.isNaN(fecha.getTime()) ? 'Sin información' : `<time datetime="${escapar(item.date_utc)}">${escapar(fecha.toLocaleString('es-AR', { timeZone: 'UTC' }))} (UTC)</time>`}</dd></dl>
     <h2>Detalles</h2><p>${escapar(item.details || 'No hay detalles disponibles.')}</p>

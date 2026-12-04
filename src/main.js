@@ -1,4 +1,5 @@
 import './styles.css';
+import './ajustes.css';
 import { obtenerLanzamientos } from './api.js';
 import { ruta, inicio, detalle, escapar } from './views.js';
 import ejemplo from './ejemplo.json';

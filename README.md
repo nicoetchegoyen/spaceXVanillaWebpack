@@ -38,3 +38,6 @@ Para recorrer la interfaz de manera explícita se ofrece `?practica=1#/`. Usa ú
 El emblema del ejemplo es la [insignia de NASA para CRS-20, alojada en Wikimedia Commons](https://commons.wikimedia.org/wiki/File:SpaceX_CRS-20_Patch.png). El alojamiento del parche enlazado en la documentación devuelve un aviso de miniatura no disponible.
 
 `src/api.js` consulta y valida la respuesta. `src/views.js` construye las vistas y resuelve las rutas. `src/main.js` conecta eventos, consultas y renderizado. `src/styles.css` define la presentación. `webpack.config.cjs` configura la compilación y Babel.
+
+
+Actualización visual: se recuperaron los estilos originales de la entrega de 2024. Los ajustes necesarios para pantallas pequeñas, accesibilidad y estados de la API están separados en `src/ajustes.css`.
